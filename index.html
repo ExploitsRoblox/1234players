@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Multiplayer Party Games</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="msg"></div>
+
+    <div id="mainMenu" class="overlay">
+        <h1>Party Games</h1>
+        <div class="menu-box">
+            <label>Jogadores (1-3):</label>
+            <select id="playerCount">
+                <option value="1">1 Player (Treino)</option>
+                <option value="2" selected>2 Players</option>
+                <option value="3">3 Players</option>
+            </select>
+            
+            <label>Número de Rounds:</label>
+            <input type="number" id="totalRounds" value="7" min="1" max="20">
+            
+            <br>
+            <button onclick="startGame()">JOGAR</button>
+            
+            <div class="controls-info">
+                <b>Controles (Movimento / Ação):</b><br>
+                <span style="color:#ff5555">P1: W A S D</span> | 
+                <span style="color:#5555ff">P2: Setas</span> | 
+                <span style="color:#55ff55">P3: I J K L</span>
+            </div>
+        </div>
+    </div>
+
+    <div id="selectionMenu" class="overlay hidden">
+        <h1>Sorteando Minigame...</h1>
+        <h2 id="selectedGameName">???</h2>
+    </div>
+
+    <div id="scoreMenu" class="overlay hidden">
+        <h1 id="scoreTitle">Fim do Round!</h1>
+        <div class="score-board" id="scoreCards"></div>
+        <button id="nextRoundBtn" onclick="showNextGameScreen()">Próximo Jogo</button>
+    </div>
+
+    <canvas id="gameCanvas"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>
